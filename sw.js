@@ -1,4 +1,4 @@
-const CACHE="word-quest-20261212-math7";const ROOT=new URL("./",self.location).href;
+const CACHE="word-quest-20261212-stories9";const ROOT=new URL("./",self.location).href;
 self.addEventListener("install",e=>e.waitUntil((async()=>{const c=await caches.open(CACHE);await c.addAll([ROOT,ROOT+"index.html"]);await self.skipWaiting();})()));
 self.addEventListener("activate",e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith("word-quest-")&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
 self.addEventListener("fetch",e=>{const r=e.request;if(r.method!=="GET"||r.mode!=="navigate"||!r.url.startsWith(ROOT))return;e.respondWith((async()=>{try{const res=await fetch(r);if(res.ok){const c=await caches.open(CACHE);await c.put(ROOT,res.clone());}return res;}catch{return (await caches.match(ROOT))||(await caches.match(ROOT+"index.html"))||Response.error();}})());});
